@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be Kind Vet Clinic – Dr. Avani | Manikonda, Hyderabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#0D9488',
+        secondary: '#14B8A6',
+        cta: '#F97316',
+        mint: '#F0FDFA',
+        deep: '#134E4A',
+        mid: '#0F766E',
+      },
+      fontFamily: { figtree: ['Figtree', 'sans-serif'] },
+      borderRadius: { clay: '20px', 'clay-lg': '28px' },
+      boxShadow: {
+        clay: '4px 4px 0px #0D9488, inset 0 -2px 0 rgba(0,0,0,0.1)',
+        'clay-orange': '4px 4px 0px #EA6C00, inset 0 -2px 0 rgba(0,0,0,0.1)',
+        'clay-card': '6px 6px 0px #a7f3d0, inset 0 2px 4px rgba(255,255,255,0.6)',
+        'clay-white': '6px 6px 0px #99f6e4, inset 0 2px 6px rgba(255,255,255,0.8)',
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { font-family: 'Figtree', sans-serif; }
+  html { scroll-behavior: smooth; }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* Paw float */
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(-8deg)} 50%{transform:translateY(-14px) rotate(-8deg)} }
+  @keyframes float2 { 0%,100%{transform:translateY(0) rotate(12deg)} 50%{transform:translateY(-10px) rotate(12deg)} }
+  @keyframes float3 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+  @keyframes pulse-ring { 0%{transform:scale(1);opacity:0.6} 100%{transform:scale(1.4);opacity:0} }
+  @keyframes wiggle { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+
+  .float-1 { animation: float 4s ease-in-out infinite; }
+  .float-2 { animation: float2 5s ease-in-out infinite 1s; }
+  .float-3 { animation: float3 3.5s ease-in-out infinite 0.5s; }
+  .wiggle { animation: wiggle 2.5s ease-in-out infinite; }
+
+  /* Clay card hover */
+  .clay-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .clay-card:hover { transform: translateY(-4px) translateX(-2px); }
+
+  /* Star fill */
+  .star-filled { color: #F59E0B; }
+
+  /* Gradient text */
+  .grad-text { background: linear-gradient(135deg, #0D9488 0%, #14B8A6 50%, #F97316 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+  /* Blob bg */
+  .blob { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .float-1,.float-2,.float-3,.wiggle { animation: none; }
+    .reveal,.reveal-left,.reveal-right { opacity:1; transform:none; transition:none; }
+  }
+
+  /* Navbar glass */
+  .navbar-glass { background: rgba(240,253,250,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+  /* Section wave */
+  .wave-top { margin-top: -2px; }
+
+  /* Blob decorations */
+  .hero-blob { position:absolute; border-radius:50%; filter:blur(60px); pointer-events:none; z-index:0; }
+</style>
+</head>
+<body class="bg-mint text-deep overflow-x-hidden">
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="fixed top-4 left-4 right-4 z-50 navbar-glass border-2 border-primary/20 rounded-clay-lg px-6 py-3 flex items-center justify-between shadow-clay-white">
+  <div class="flex items-center gap-3">
+    <div class="w-10 h-10 bg-primary rounded-clay flex items-center justify-center shadow-clay flex-shrink-0">
+      <svg viewBox="0 0 24 24" fill="white" class="w-6 h-6">
+        <path d="M4.5 11a2.5 2.5 0 100-5 2.5 2.5 0 000 5zm15 0a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 6.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zm8 0a2.5 2.5 0 100-5 2.5 2.5 0 000 5zm-4.08 3.5C9.76 10 8 12.09 8 14.63c0 2.77 1.86 4.87 4 4.87s4-2.1 4-4.87C16 12.09 14.24 10 11.92 10z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="font-bold text-deep text-sm leading-tight">Be Kind</div>
+      <div class="text-primary text-xs font-semibold">Vet Clinic</div>
+    </div>
+  </div>
+  <div class="hidden md:flex items-center gap-6 text-sm font-medium text-deep/80">
+    <a href="#services" class="hover:text-primary transition-colors duration-200 cursor-pointer">Services</a>
+    <a href="#about" class="hover:text-primary transition-colors duration-200 cursor-pointer">About</a>
+    <a href="#reviews" class="hover:text-primary transition-colors duration-200 cursor-pointer">Reviews</a>
+    <a href="#contact" class="hover:text-primary transition-colors duration-200 cursor-pointer">Contact</a>
+  </div>
+  <a href="tel:09676661973" class="bg-cta text-white font-semibold text-sm px-5 py-2.5 rounded-clay border-2 border-[#EA6C00] shadow-clay-orange hover:translate-y-[-2px] hover:translate-x-[-1px] transition-transform duration-200 cursor-pointer">
+    Call Now
+  </a>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="relative min-h-screen flex items-center pt-28 pb-20 px-4 overflow-hidden">
+  <!-- Background blobs -->
+  <div class="hero-blob w-96 h-96 bg-secondary/20 top-10 -right-20" style="position:absolute"></div>
+  <div class="hero-blob w-72 h-72 bg-cta/10 bottom-20 -left-16" style="position:absolute"></div>
+  <div class="hero-blob w-64 h-64 bg-primary/15 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style="position:absolute"></div>
+
+  <!-- Floating paw prints -->
+  <div class="float-1 absolute top-28 right-12 text-primary/30 text-5xl select-none hidden lg:block">🐾</div>
+  <div class="float-2 absolute bottom-32 left-20 text-secondary/40 text-4xl select-none hidden lg:block">🐾</div>
+  <div class="float-3 absolute top-1/3 right-1/4 text-cta/20 text-3xl select-none hidden lg:block">🐾</div>
+
+  <div class="max-w-6xl mx-auto w-full relative z-10">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Left text -->
+      <div class="reveal-left">
+        <div class="inline-flex items-center gap-2 bg-white border-2 border-primary/30 rounded-clay px-4 py-2 mb-6 shadow-clay-white">
+          <div class="flex gap-0.5">
+            <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <span class="text-deep font-semibold text-sm">4.7 · 193 Google Reviews</span>
+        </div>
+
+        <h1 class="text-5xl lg:text-6xl font-extrabold text-deep leading-tight mb-4">
+          Care That Comes<br>
+          <span class="grad-text">From the Heart</span>
+        </h1>
+        <p class="text-deep/70 text-lg leading-relaxed mb-8 max-w-lg">
+          Trusted veterinary care for your beloved pets in Manikonda, Hyderabad. Dr. Avani and her team treat every animal with the compassion and skill they deserve.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="tel:09676661973" class="inline-flex items-center justify-center gap-2 bg-cta text-white font-bold text-base px-8 py-4 rounded-clay border-2 border-[#EA6C00] shadow-clay-orange hover:translate-y-[-3px] hover:translate-x-[-2px] transition-transform duration-200 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            096766 61973
+          </a>
+          <a href="#services" class="inline-flex items-center justify-center gap-2 bg-white text-primary font-bold text-base px-8 py-4 rounded-clay border-2 border-primary shadow-clay hover:translate-y-[-3px] hover:translate-x-[-2px] transition-transform duration-200 cursor-pointer">
+            Our Services
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+        </div>
+
+        <!-- Quick stats -->
+        <div class="mt-10 flex flex-wrap gap-6">
+          <div class="text-center">
+            <div class="text-3xl font-extrabold text-primary">193+</div>
+            <div class="text-xs text-deep/60 font-medium">Reviews</div>
+          </div>
+          <div class="w-px bg-primary/20 self-stretch"></div>
+          <div class="text-center">
+            <div class="text-3xl font-extrabold text-primary">4.7</div>
+            <div class="text-xs text-deep/60 font-medium">Rating</div>
+          </div>
+          <div class="w-px bg-primary/20 self-stretch"></div>
+          <div class="text-center">
+            <div class="text-3xl font-extrabold text-primary">Open</div>
+            <div class="text-xs text-deep/60 font-medium">Until 9 PM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right illustration card -->
+      <div class="reveal-right flex justify-center">
+        <div class="relative">
+          <!-- Main big card -->
+          <div class="bg-white rounded-clay-lg border-3 border-primary/20 p-8 shadow-clay-white w-80" style="border-width:3px">
+            <!-- Vet icon illustration -->
+            <div class="w-full h-52 bg-gradient-to-br from-mint via-secondary/10 to-primary/20 rounded-clay flex items-center justify-center mb-6 relative overflow-hidden">
+              <!-- Simple vet illustration using SVG -->
+              <svg viewBox="0 0 200 180" class="w-full h-full" fill="none">
+                <!-- Background circles -->
+                <circle cx="100" cy="90" r="70" fill="#CCFBF1" opacity="0.5"/>
+                <!-- Doctor body -->
+                <rect x="65" y="95" width="70" height="75" rx="12" fill="#0D9488"/>
+                <!-- Head -->
+                <circle cx="100" cy="80" r="28" fill="#FDE68A"/>
+                <!-- Hair -->
+                <ellipse cx="100" cy="56" rx="28" ry="10" fill="#92400E"/>
+                <!-- Eyes -->
+                <circle cx="90" cy="78" r="4" fill="#134E4A"/>
+                <circle cx="110" cy="78" r="4" fill="#134E4A"/>
+                <circle cx="91" cy="77" r="1.5" fill="white"/>
+                <circle cx="111" cy="77" r="1.5" fill="white"/>
+                <!-- Smile -->
+                <path d="M88 88 Q100 96 112 88" stroke="#134E4A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <!-- Stethoscope -->
+                <path d="M80 110 Q70 130 75 145 Q80 155 90 155 Q100 155 100 145" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <circle cx="100" cy="148" r="7" fill="white" stroke="#0D9488" stroke-width="2"/>
+                <!-- Coat detail -->
+                <rect x="93" y="95" width="14" height="40" rx="3" fill="white" opacity="0.3"/>
+                <!-- Pet (cat) -->
+                <ellipse cx="145" cy="130" rx="22" ry="18" fill="#FCD34D"/>
+                <ellipse cx="145" cy="120" rx="14" ry="12" fill="#FCD34D"/>
+                <!-- Cat ears -->
+                <polygon points="134,112 129,100 140,108" fill="#FCD34D"/>
+                <polygon points="156,112 161,100 150,108" fill="#FCD34D"/>
+                <!-- Cat eyes -->
+                <ellipse cx="140" cy="120" rx="3" ry="4" fill="#134E4A"/>
+                <ellipse cx="150" cy="120" rx="3" ry="4" fill="#134E4A"/>
+                <!-- Cat nose -->
+                <ellipse cx="145" cy="125" rx="2" ry="1.5" fill="#F97316"/>
+                <!-- Cat whiskers -->
+                <line x1="130" y1="124" x2="143" y2="125" stroke="#134E4A" stroke-width="1"/>
+                <line x1="130" y1="127" x2="143" y2="127" stroke="#134E4A" stroke-width="1"/>
+                <line x1="147" y1="125" x2="160" y2="124" stroke="#134E4A" stroke-width="1"/>
+                <line x1="147" y1="127" x2="160" y2="127" stroke="#134E4A" stroke-width="1"/>
+                <!-- Heart -->
+                <path d="M155 60 C155 57 158 55 161 57 C164 55 167 57 167 60 C167 63 161 68 161 68 C161 68 155 63 155 60Z" fill="#F97316" opacity="0.8"/>
+              </svg>
+            </div>
+            <h3 class="font-bold text-deep text-lg mb-1">Dr. Avani</h3>
+            <p class="text-primary font-semibold text-sm mb-3">Lead Veterinarian</p>
+            <p class="text-deep/60 text-sm leading-relaxed">"Treating every animal with full responsibility until they fully recover."</p>
+          </div>
+
+          <!-- Floating badge: open now -->
+          <div class="absolute -top-4 -right-4 bg-green-400 text-white font-bold text-xs px-4 py-2 rounded-clay border-2 border-green-600 shadow-md wiggle">
+            Open Now
+          </div>
+          <!-- Floating badge: rescue -->
+          <div class="absolute -bottom-4 -left-4 bg-white border-2 border-primary rounded-clay px-4 py-2 shadow-clay-white">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-cta" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/></svg>
+              <span class="text-deep font-semibold text-xs">Street Dog Rescue</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section id="services" class="py-20 px-4 bg-white relative">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-2 bg-mint border-2 border-primary/30 rounded-clay px-4 py-1.5 mb-4">
+        <span class="text-primary font-semibold text-sm">What We Offer</span>
+      </div>
+      <h2 class="text-4xl font-extrabold text-deep mb-4">Our Services</h2>
+      <p class="text-deep/60 max-w-xl mx-auto">Comprehensive veterinary care tailored to your pet's unique needs — from routine checkups to emergency treatment.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Service 1 -->
+      <div class="reveal clay-card bg-mint border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white cursor-pointer">
+        <div class="w-14 h-14 bg-primary rounded-clay flex items-center justify-center mb-5 shadow-clay">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="font-bold text-deep text-lg mb-2">Tick Fever Treatment</h3>
+        <p class="text-deep/60 text-sm leading-relaxed">Expert diagnosis and treatment of tick-borne diseases with careful monitoring and follow-up care.</p>
+        <div class="mt-4 inline-flex items-center gap-1 text-primary font-semibold text-sm">
+          6 reviews <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- Service 2 -->
+      <div class="reveal clay-card bg-mint border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white cursor-pointer" style="transition-delay:0.1s">
+        <div class="w-14 h-14 bg-secondary rounded-clay flex items-center justify-center mb-5 shadow-clay">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        </div>
+        <h3 class="font-bold text-deep text-lg mb-2">Skin Infection Treatment</h3>
+        <p class="text-deep/60 text-sm leading-relaxed">Thorough examination and targeted treatment for skin conditions, allergies, and infections.</p>
+        <div class="mt-4 inline-flex items-center gap-1 text-primary font-semibold text-sm">
+          6 reviews <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="reveal clay-card bg-mint border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white cursor-pointer" style="transition-delay:0.2s">
+        <div class="w-14 h-14 bg-cta rounded-clay flex items-center justify-center mb-5" style="box-shadow:4px 4px 0 #EA6C00">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+        </div>
+        <h3 class="font-bold text-deep text-lg mb-2">Saline & IV Treatment</h3>
+        <p class="text-deep/60 text-sm leading-relaxed">Intravenous fluid therapy and saline treatment for dehydrated or critically ill pets.</p>
+        <div class="mt-4 inline-flex items-center gap-1 text-primary font-semibold text-sm">
+          4 reviews <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- Service 4 -->
+      <div class="reveal clay-card bg-mint border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white cursor-pointer" style="transition-delay:0.1s">
+        <div class="w-14 h-14 bg-primary rounded-clay flex items-center justify-center mb-5 shadow-clay">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3 class="font-bold text-deep text-lg mb-2">Street Dog Rescue</h3>
+        <p class="text-deep/60 text-sm leading-relaxed">Compassionate emergency care for injured stray animals — because kindness has no boundaries.</p>
+        <div class="mt-4 inline-flex items-center gap-1 text-primary font-semibold text-sm">
+          3 reviews <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- Service 5 -->
+      <div class="reveal clay-card bg-mint border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white cursor-pointer" style="transition-delay:0.2s">
+        <div class="w-14 h-14 bg-secondary rounded-clay flex items-center justify-center mb-5 shadow-clay">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        </div>
+        <h3 class="font-bold text-deep text-lg mb-2">General Health Checkup</h3>
+        <p class="text-deep/60 text-sm leading-relaxed">Comprehensive wellness exams, vaccinations, and preventive care to keep your pet healthy.</p>
+        <div class="mt-4 inline-flex items-center gap-1 text-secondary font-semibold text-sm">
+          Book Now <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <!-- Service 6 -->
+      <div class="reveal clay-card bg-gradient-to-br from-primary to-mid rounded-clay-lg p-6 cursor-pointer" style="box-shadow:6px 6px 0 #a7f3d0; border:2px solid #0F766E; transition-delay:0.3s">
+        <div class="w-14 h-14 bg-white/20 rounded-clay flex items-center justify-center mb-5">
+          <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        </div>
+        <h3 class="font-bold text-white text-lg mb-2">Emergency Care</h3>
+        <p class="text-white/70 text-sm leading-relaxed">Call us any time during clinic hours for urgent cases. We're here when your pet needs us most.</p>
+        <a href="tel:09676661973" class="mt-4 inline-flex items-center gap-1 text-white font-bold text-sm cursor-pointer">
+          096766 61973 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="py-20 px-4 bg-mint">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
+      <!-- Left: stats grid -->
+      <div class="reveal-left grid grid-cols-2 gap-5">
+        <div class="bg-white border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white clay-card cursor-default">
+          <div class="text-4xl font-extrabold text-primary mb-1">193+</div>
+          <div class="text-deep/70 font-medium text-sm">Happy pet families</div>
+        </div>
+        <div class="bg-primary text-white border-2 border-mid rounded-clay-lg p-6 shadow-clay clay-card cursor-default">
+          <div class="text-4xl font-extrabold mb-1">4.7</div>
+          <div class="text-white/70 font-medium text-sm">Google Rating</div>
+        </div>
+        <div class="bg-cta text-white border-2 border-[#EA6C00] rounded-clay-lg p-6 clay-card cursor-default" style="box-shadow:4px 4px 0 #EA6C00">
+          <div class="text-4xl font-extrabold mb-1">Dogs</div>
+          <div class="text-white/80 font-medium text-sm">& Cats Treated</div>
+        </div>
+        <div class="bg-white border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white clay-card cursor-default">
+          <div class="text-4xl font-extrabold text-secondary mb-1">9 PM</div>
+          <div class="text-deep/70 font-medium text-sm">Open until daily</div>
+        </div>
+
+        <!-- Full-width quote -->
+        <div class="col-span-2 bg-white border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white">
+          <svg class="w-8 h-8 text-primary/30 mb-3" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+          <p class="text-deep/80 italic text-sm leading-relaxed">"She quickly identified the problem and treated him with great attention. Dr Avani is a wonderful vet who treated my dog with compassion and skill."</p>
+          <div class="mt-3 text-primary font-semibold text-xs">— Vijay Raj Kumar, Local Guide</div>
+        </div>
+      </div>
+
+      <!-- Right: about text -->
+      <div class="reveal-right">
+        <div class="inline-flex items-center gap-2 bg-white border-2 border-primary/30 rounded-clay px-4 py-1.5 mb-6">
+          <span class="text-primary font-semibold text-sm">About the Clinic</span>
+        </div>
+        <h2 class="text-4xl font-extrabold text-deep mb-6 leading-tight">Where Pets Are Treated Like Family</h2>
+        <p class="text-deep/70 text-base leading-relaxed mb-5">
+          Founded by Dr. Avani, Be Kind Vet Clinic was built on a simple belief: every animal deserves compassionate, expert care — whether they have a loving home or none at all.
+        </p>
+        <p class="text-deep/70 text-base leading-relaxed mb-8">
+          From routine wellness checkups to emergency surgeries and street dog rescues, we treat every case with full attention, running thorough examinations and tests to identify the root cause before recommending treatment.
+        </p>
+
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-deep/70 text-sm">Thorough examinations — tests run to find the exact cause</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-deep/70 text-sm">Full responsibility taken until your pet completely recovers</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-deep/70 text-sm">Street dog rescues — kindness extended to all animals</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p class="text-deep/70 text-sm">Friendly, patient communication — all questions answered</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REVIEWS ===================== -->
+<section id="reviews" class="py-20 px-4 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-2 bg-mint border-2 border-primary/30 rounded-clay px-4 py-1.5 mb-4">
+        <span class="text-primary font-semibold text-sm">What Pet Parents Say</span>
+      </div>
+      <h2 class="text-4xl font-extrabold text-deep mb-4">Loved by 193+ Families</h2>
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <div class="flex gap-1">
+          <svg class="w-6 h-6 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-6 h-6 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-6 h-6 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-6 h-6 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-6 h-6 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <span class="text-deep font-extrabold text-2xl">4.7</span>
+        <span class="text-deep/50 text-sm">on Google Maps</span>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Review 1 -->
+      <div class="reveal clay-card bg-mint border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white cursor-default">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">N</div>
+          <div>
+            <div class="font-bold text-deep text-sm">N Sri Harsha</div>
+            <div class="text-deep/50 text-xs">4 reviews · 9 photos</div>
+          </div>
+        </div>
+        <div class="flex gap-0.5 mb-3">
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="text-deep/70 text-sm leading-relaxed">"I came across a stray street dog puppy with a broken front leg. Dr. Avani treated him with great care and attention. A true blessing for injured street animals!"</p>
+        <div class="mt-3 text-deep/40 text-xs">1 year ago</div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="reveal clay-card bg-mint border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white cursor-default" style="transition-delay:0.15s">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">P</div>
+          <div>
+            <div class="font-bold text-deep text-sm">Pramila Sunkara</div>
+            <div class="text-deep/50 text-xs">2 reviews · 4 photos</div>
+          </div>
+        </div>
+        <div class="flex gap-0.5 mb-3">
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="text-deep/70 text-sm leading-relaxed">"Dr. Avani mam was so kind to pets. Her treatment is simply exemplary — she takes full responsibility and cares for them properly till they are fully recovered."</p>
+        <div class="mt-3 text-deep/40 text-xs">3 years ago</div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="reveal clay-card bg-mint border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white cursor-default" style="transition-delay:0.3s">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-cta rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">V</div>
+          <div>
+            <div class="font-bold text-deep text-sm">Vijay Raj Kumar</div>
+            <div class="text-deep/50 text-xs">Local Guide · 4 reviews</div>
+          </div>
+        </div>
+        <div class="flex gap-0.5 mb-3">
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        </div>
+        <p class="text-deep/70 text-sm leading-relaxed">"Dr Avani is a wonderful vet who treated my dog with compassion and skill. Very friendly and patient — she listened to all my concerns and answered every question."</p>
+        <div class="mt-3 text-deep/40 text-xs">2 years ago</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA BANNER ===================== -->
+<section class="py-16 px-4 bg-primary relative overflow-hidden">
+  <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-4 left-10 text-white text-6xl select-none">🐾</div>
+    <div class="absolute top-8 right-20 text-white text-4xl select-none">🐾</div>
+    <div class="absolute bottom-4 left-1/3 text-white text-5xl select-none">🐾</div>
+    <div class="absolute bottom-8 right-10 text-white text-3xl select-none">🐾</div>
+  </div>
+  <div class="max-w-3xl mx-auto text-center relative z-10 reveal">
+    <h2 class="text-4xl font-extrabold text-white mb-4">Your Pet Deserves the Best Care</h2>
+    <p class="text-white/80 text-lg mb-8">Open every day until 9 PM. Walk in or call ahead — Dr. Avani and the team are ready to help.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="tel:09676661973" class="inline-flex items-center justify-center gap-2 bg-white text-primary font-bold text-base px-8 py-4 rounded-clay border-2 border-white/50 hover:translate-y-[-3px] transition-transform duration-200 cursor-pointer" style="box-shadow:4px 4px 0 rgba(0,0,0,0.15)">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        Call 096766 61973
+      </a>
+      <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-cta text-white font-bold text-base px-8 py-4 rounded-clay border-2 border-[#EA6C00] hover:translate-y-[-3px] transition-transform duration-200 cursor-pointer" style="box-shadow:4px 4px 0 #EA6C00">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Get Directions
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="py-20 px-4 bg-mint">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <div class="inline-flex items-center gap-2 bg-white border-2 border-primary/30 rounded-clay px-4 py-1.5 mb-4">
+        <span class="text-primary font-semibold text-sm">Find Us</span>
+      </div>
+      <h2 class="text-4xl font-extrabold text-deep mb-4">Visit Be Kind Vet Clinic</h2>
+      <p class="text-deep/60 max-w-md mx-auto">Located in Manikonda, Hyderabad — easily accessible and open daily.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8 items-start">
+      <!-- Info cards -->
+      <div class="reveal-left space-y-4">
+        <div class="bg-white border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white clay-card flex items-start gap-4 cursor-default">
+          <div class="w-12 h-12 bg-primary rounded-clay flex items-center justify-center flex-shrink-0 shadow-clay">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <div>
+            <div class="font-bold text-deep mb-1">Address</div>
+            <div class="text-deep/60 text-sm leading-relaxed">2, Palm Breeze Rd, Shivapuri Colony,<br>Hanuman Nagar, Manikonda,<br>Hyderabad, Telangana 500089</div>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white clay-card flex items-start gap-4 cursor-pointer" onclick="window.location='tel:09676661973'">
+          <div class="w-12 h-12 bg-cta rounded-clay flex items-center justify-center flex-shrink-0" style="box-shadow:4px 4px 0 #EA6C00">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <div>
+            <div class="font-bold text-deep mb-1">Phone</div>
+            <div class="text-primary font-semibold">096766 61973</div>
+            <div class="text-deep/50 text-xs mt-1">Tap to call</div>
+          </div>
+        </div>
+
+        <div class="bg-white border-2 border-primary/20 rounded-clay-lg p-6 shadow-clay-white clay-card flex items-start gap-4 cursor-default">
+          <div class="w-12 h-12 bg-secondary rounded-clay flex items-center justify-center flex-shrink-0 shadow-clay">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <div class="font-bold text-deep mb-1">Hours</div>
+            <div class="text-deep/60 text-sm">Open daily · Closes 9 PM</div>
+            <div class="mt-2 inline-flex items-center gap-1.5">
+              <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+              <span class="text-green-600 font-semibold text-sm">Currently Open</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Maps link -->
+        <a href="https://maps.google.com/?q=Be+Kind+Vet+Clinic+Manikonda+Hyderabad" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-primary text-white border-2 border-mid rounded-clay-lg p-5 shadow-clay clay-card cursor-pointer">
+          <div class="flex items-center gap-3">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span class="font-bold">Open in Google Maps</span>
+          </div>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+
+      <!-- Map embed -->
+      <div class="reveal-right">
+        <div class="bg-white border-2 border-primary/20 rounded-clay-lg overflow-hidden shadow-clay-white" style="height:420px">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.7!2d78.3903!3d17.4043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb97a17a42f745%3A0x8e7b2e5e7e7e7e7e!2sBe%20Kind%20Vet%20Clinic!5e0!3m2!1sen!2sin!4v1234567890"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Be Kind Vet Clinic Location">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-deep text-white py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid md:grid-cols-3 gap-8 mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-primary rounded-clay flex items-center justify-center shadow-clay flex-shrink-0">
+            <svg viewBox="0 0 24 24" fill="white" class="w-6 h-6"><path d="M4.5 11a2.5 2.5 0 100-5 2.5 2.5 0 000 5zm15 0a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 6.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zm8 0a2.5 2.5 0 100-5 2.5 2.5 0 000 5zm-4.08 3.5C9.76 10 8 12.09 8 14.63c0 2.77 1.86 4.87 4 4.87s4-2.1 4-4.87C16 12.09 14.24 10 11.92 10z"/></svg>
+          </div>
+          <div>
+            <div class="font-bold text-lg">Be Kind Vet Clinic</div>
+            <div class="text-primary text-xs">Dr. Avani · Manikonda, Hyderabad</div>
+          </div>
+        </div>
+        <p class="text-white/60 text-sm leading-relaxed">Compassionate veterinary care for every pet — from beloved companions to rescued street animals.</p>
+      </div>
+
+      <div>
+        <div class="font-bold mb-4 text-sm uppercase tracking-wider text-white/50">Quick Links</div>
+        <div class="space-y-2">
+          <a href="#services" class="block text-white/70 text-sm hover:text-primary transition-colors duration-200 cursor-pointer">Our Services</a>
+          <a href="#about" class="block text-white/70 text-sm hover:text-primary transition-colors duration-200 cursor-pointer">About Dr. Avani</a>
+          <a href="#reviews" class="block text-white/70 text-sm hover:text-primary transition-colors duration-200 cursor-pointer">Reviews</a>
+          <a href="#contact" class="block text-white/70 text-sm hover:text-primary transition-colors duration-200 cursor-pointer">Contact & Location</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="font-bold mb-4 text-sm uppercase tracking-wider text-white/50">Get in Touch</div>
+        <div class="space-y-3">
+          <a href="tel:09676661973" class="flex items-center gap-2 text-white/70 text-sm hover:text-primary transition-colors duration-200 cursor-pointer">
+            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            096766 61973
+          </a>
+          <div class="flex items-start gap-2 text-white/70 text-sm">
+            <svg class="w-4 h-4 text-primary mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            2, Palm Breeze Rd, Manikonda, Hyderabad 500089
+          </div>
+          <div class="flex items-center gap-2 text-white/70 text-sm">
+            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Open daily · Closes 9 PM
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-white/40 text-xs">© 2024 Be Kind Vet Clinic. All rights reserved.</div>
+      <div class="flex items-center gap-1 text-white/40 text-xs">
+        <svg class="w-3 h-3 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        Rated 4.7 on Google · 193 reviews
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Stagger delays for siblings
+  document.querySelectorAll('.grid .reveal').forEach((el, i) => {
+    if (!el.style.transitionDelay) {
+      el.style.transitionDelay = (i % 3 * 0.12) + 's';
+    }
+  });
+
+  // Smooth mobile nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
